@@ -207,6 +207,22 @@ describe('in memory layers', () => {
 		expect(storage.get('User:1', 'friends').value).toEqual(['User:2'])
 	})
 
+	test('can write links and list operations on a deleted record', () => {
+		const storage = new InMemoryStorage()
+
+		// a record with a link and a list, deleted before any list operation touched it
+		storage.writeLink('User:1', 'bestFriend', 'User:2')
+		storage.writeLink('User:1', 'friends', ['User:2'])
+		storage.delete('User:1')
+
+		// a response that was in flight when the record was deleted still writes to it
+		expect(() => storage.writeLink('User:1', 'bestFriend', 'User:3')).not.toThrow()
+		expect(() =>
+			storage.insert('User:1', 'friends', OperationLocation.end, 'User:3')
+		).not.toThrow()
+		expect(() => storage.remove('User:1', 'friends', 'User:2')).not.toThrow()
+	})
+
 	test('deleting specific fields removes the field', () => {
 		const storage = new InMemoryStorage()
 
