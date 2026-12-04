@@ -421,7 +421,7 @@ export class Layer {
 				continue
 			}
 
-			const fieldOperations = this.operations[id]?.fields[field]
+			const fieldOperations = this.operations[id]?.fields?.[field]
 
 			// if the operation was globally deleted
 			if (this.operations[value]?.deleted || this.deletedIDs.has(value)) {
@@ -432,9 +432,9 @@ export class Layer {
 				}
 
 				// the value could have been removed specifically from the list
-			} else if (value && fieldOperations?.length > 0) {
+			} else if (value && fieldOperations && fieldOperations.length > 0) {
 				// if we have a field operation to remove the list, undo the operation
-				this.operations[id].fields[field] = fieldOperations.filter(
+				this.operations[id].fields![field] = fieldOperations.filter(
 					(op) => op.kind !== 'remove' || op.id !== value
 				)
 			}
@@ -668,7 +668,7 @@ export class Layer {
 				...this.operations[id],
 				fields: {
 					...this.operations[id]?.fields,
-					[field]: [...(this.operations[id]?.fields[field] || []), operation],
+					[field]: [...(this.operations[id]?.fields?.[field] || []), operation],
 				},
 			},
 		}
@@ -687,7 +687,8 @@ type OperationMap = {
 	[id: string]: {
 		deleted?: boolean
 		undoDeletesInList?: string[]
-		fields: { [field: string]: ListOperation[] }
+		// a record deleted before any list operation touched it has no field operations
+		fields?: { [field: string]: ListOperation[] }
 	}
 }
 

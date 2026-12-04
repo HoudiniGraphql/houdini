@@ -6146,7 +6146,7 @@ test('inserting in list at a specific layer affects just that layer', () => {
 		},
 	})
 
-	expect(layer.operations['User:1'].fields.friends).toEqual([
+	expect(layer.operations['User:1'].fields?.friends).toEqual([
 		{
 			id: 'User:3',
 			kind: 'insert',
