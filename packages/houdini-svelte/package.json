@@ -11,10 +11,12 @@
     },
     "dependencies": {
         "@jridgewell/sourcemap-codec": "^1.5.0",
-        "@sveltejs/kit": "^2.63.0",
         "estree-walker": "^3.0.3",
         "houdini": "workspace:^",
-        "rollup": "^4.61.1",
+        "rollup": "^4.61.1"
+    },
+    "peerDependencies": {
+        "@sveltejs/kit": "^2.63.0 || ^3.0.0",
         "svelte": "^5.56.2",
         "vite": "^8.0.16"
     },
@@ -22,6 +24,7 @@
         "@sveltejs/kit": "^2.63.0",
         "ast-types": "^0.16.1",
         "scripts": "workspace:^",
-        "svelte": "^5.19.0"
+        "svelte": "^5.56.2",
+        "vite": "^8.0.16"
     }
 }
